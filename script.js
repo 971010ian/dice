@@ -26,6 +26,8 @@ const SHIELD_DURATION = 3;
 const STORAGE_KEY = 'wild-runner-best';
 const playerSprite = new Image();
 playerSprite.src = './活潑綠色小恐龍躍動貼圖.png';
+const runningSprite = new Image();
+runningSprite.src = './奔跑中的綠色小恐龍.png';
 const jumpingSprite = new Image();
 jumpingSprite.src = './綠色暴龍騰空怒吼.png';
 const hurtSprite = new Image();
@@ -338,8 +340,11 @@ function drawBackground() {
 }
 
 function drawPlayer() {
-  const x = PLAYER_X - 9;
-  const y = Math.round(player.y + (player.onGround && state === 'running' ? Math.sin(elapsed * 16) * 2 : 0));
+  const isRunning = state === 'running' && player.onGround && hurtPoseTimer <= 0;
+  const runPhase = elapsed * 16;
+  const runMotion = isRunning ? Math.sin(runPhase) : 0;
+  const x = PLAYER_X - 9 + runMotion * 2;
+  const y = Math.round(player.y + runMotion * 2);
   if (shieldTimer > 0) {
     context.strokeStyle = '#77cbd0';
     context.lineWidth = 4;
@@ -351,13 +356,19 @@ function drawPlayer() {
   }
   const hasHurtSprite = hurtSprite.complete && hurtSprite.naturalWidth > 0;
   const hasJumpingSprite = jumpingSprite.complete && jumpingSprite.naturalWidth > 0;
+  const hasRunningSprite = runningSprite.complete && runningSprite.naturalWidth > 0;
   const hasUnconsciousSprite = unconsciousSprite.complete && unconsciousSprite.naturalWidth > 0;
   const sprite = state === 'over' && hasUnconsciousSprite
     ? unconsciousSprite
     : !player.onGround && hasJumpingSprite ? jumpingSprite
-      : hurtPoseTimer > 0 && hasHurtSprite ? hurtSprite : playerSprite;
+      : hurtPoseTimer > 0 && hasHurtSprite ? hurtSprite
+        : isRunning && hasRunningSprite ? runningSprite : playerSprite;
   if (sprite.complete && sprite.naturalWidth > 0) {
-    context.drawImage(sprite, x, y, PLAYER_WIDTH, PLAYER_HEIGHT);
+    context.save();
+    context.translate(x + PLAYER_WIDTH / 2, y + PLAYER_HEIGHT / 2);
+    context.rotate(runMotion * 0.04);
+    context.drawImage(sprite, -PLAYER_WIDTH / 2, -PLAYER_HEIGHT / 2, PLAYER_WIDTH, PLAYER_HEIGHT);
+    context.restore();
   }
 }
 
