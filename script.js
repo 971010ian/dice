@@ -340,7 +340,7 @@ function drawBackground() {
 }
 
 function drawPlayer() {
-  const isRunning = state === 'running' && player.onGround && hurtPoseTimer <= 0;
+  const isRunning = state === 'running' && player.onGround;
   const runPhase = elapsed * 16;
   const runMotion = isRunning ? Math.sin(runPhase) : 0;
   const x = PLAYER_X - 9 + runMotion * 2;
