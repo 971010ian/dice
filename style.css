@@ -220,6 +220,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .life-meter { display: flex; gap: 4px; }
 .life-pip { color: var(--accent); font-size: 1.2rem; line-height: 1; transition: opacity 140ms ease, transform 140ms ease; }
 .life-pip.is-lost { opacity: 0.22; transform: scale(0.8); }
+.extra-lives { color: var(--green); font-family: var(--mono); font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
 .coin-block { display: flex; align-items: center; gap: 5px; color: #755a48; font-size: 0.72rem; }
 .coin-block strong { min-width: 20px; color: #6f4b1d; font-family: var(--mono); font-size: 0.9rem; font-weight: 500; }
 .coin-icon { color: #d49b31; font-size: 1.15rem; text-shadow: 0 1px 0 #9b672e; }

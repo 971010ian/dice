@@ -2,6 +2,7 @@ const canvas = document.querySelector('#gameCanvas');
 const context = canvas.getContext('2d');
 const lifeMeter = document.querySelector('#lifeMeter');
 const lifePips = Array.from(lifeMeter.querySelectorAll('.life-pip'));
+const extraLivesOutput = document.querySelector('#extraLives');
 const coinCountOutput = document.querySelector('#coinCount');
 const shieldStatus = document.querySelector('#shieldStatus');
 const scoreOutput = document.querySelector('#score');
@@ -20,7 +21,7 @@ const GROUND_Y = 258;
 const PLAYER_X = 112;
 const PLAYER_WIDTH = 100;
 const PLAYER_HEIGHT = 100;
-const MAX_LIVES = 4;
+const INITIAL_LIVES = 4;
 const MAX_JUMPS = 2;
 const SHIELD_DURATION = 3;
 const STORAGE_KEY = 'wild-runner-best';
@@ -47,7 +48,7 @@ let spawnDistance = 440;
 let pickupDistance = 620;
 let lastFrame = 0;
 let animationFrameId = null;
-let livesRemaining = MAX_LIVES;
+let livesRemaining = INITIAL_LIVES;
 let invulnerability = 0;
 let hurtPoseTimer = 0;
 let shieldTimer = 0;
@@ -72,7 +73,7 @@ function formatScore(value) {
 function beginRun() {
   score = 0;
   coinCount = 0;
-  livesRemaining = MAX_LIVES;
+  livesRemaining = INITIAL_LIVES;
   invulnerability = 0;
   hurtPoseTimer = 0;
   shieldTimer = 0;
@@ -128,6 +129,10 @@ function updateLives() {
   lifePips.forEach((pip, index) => {
     pip.classList.toggle('is-lost', index >= livesRemaining);
   });
+  extraLivesOutput.hidden = livesRemaining <= INITIAL_LIVES;
+  extraLivesOutput.textContent = livesRemaining > INITIAL_LIVES
+    ? `+${livesRemaining - INITIAL_LIVES}`
+    : '';
 }
 
 function updateCoinCount() {
@@ -166,7 +171,7 @@ function addPickup() {
   const roll = Math.random();
   const type = roll < 0.24
     ? 'shield'
-    : livesRemaining < MAX_LIVES && roll < 0.4 ? 'heart' : 'coin';
+    : roll < 0.4 ? 'heart' : 'coin';
   const y = type === 'shield' || type === 'heart'
     ? GROUND_Y - 88
     : GROUND_Y - (52 + Math.floor(Math.random() * 56));
@@ -242,7 +247,7 @@ function update(delta) {
       updateCoinCount();
       updateScore();
     } else if (pickup.type === 'heart') {
-      livesRemaining = Math.min(livesRemaining + 1, MAX_LIVES);
+      livesRemaining += 1;
       updateLives();
     } else {
       shieldTimer = SHIELD_DURATION;
