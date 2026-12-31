@@ -237,14 +237,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .coin-block { display: flex; align-items: center; gap: 5px; color: #755a48; font-size: 0.72rem; }
 .coin-block strong { min-width: 20px; color: #6f4b1d; font-family: var(--mono); font-size: 0.9rem; font-weight: 500; }
 .coin-icon { color: #d49b31; font-size: 1.15rem; text-shadow: 0 1px 0 #9b672e; }
-.shield-status { position: absolute; top: 34px; left: 0; padding: 3px 7px; color: #687b72; background: rgba(255, 248, 230, 0.58); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.03em; }
+.shield-status { position: absolute; z-index: 2; top: 62px; left: 50%; padding: 3px 7px; color: #687b72; background: rgba(255, 248, 230, 0.58); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.03em; transform: translateX(-50%); }
 .shield-status.is-active { color: #246f75; background: rgba(204, 246, 236, 0.88); }
 
 @media (max-width: 640px) {
   .coin-block { gap: 3px; font-size: 0.62rem; }
   .coin-block strong { min-width: 16px; font-size: 0.72rem; }
   .coin-icon { font-size: 0.95rem; }
-  .shield-status { top: 30px; padding: 2px 5px; font-size: 0.52rem; }
+  .shield-status { top: 55px; padding: 2px 5px; font-size: 0.52rem; }
 }
 canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; image-rendering: pixelated; touch-action: manipulation; }
 .game-overlay { position: absolute; z-index: 3; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 58px 20px 30px; text-align: center; background: rgba(242, 213, 166, 0.24); transition: opacity 180ms ease, visibility 180ms ease; }
