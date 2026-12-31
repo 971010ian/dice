@@ -32,6 +32,8 @@ const hurtSprite = new Image();
 hurtSprite.src = './受傷哀嚎的可愛小恐龍.png';
 const unconsciousSprite = new Image();
 unconsciousSprite.src = './昏倒的可愛綠色小恐龍.png';
+const coinSound = new Audio('./coin01.mp3');
+coinSound.preload = 'auto';
 
 let state = 'ready';
 let bestScore = 0;
@@ -227,6 +229,10 @@ function update(delta) {
     pickups.splice(index, 1);
     if (pickup.type === 'coin') {
       coinCount += 1;
+      coinSound.currentTime = 0;
+      coinSound.play().catch((error) => {
+        console.error('Unable to play coin pickup sound', error);
+      });
       score += 100;
       updateCoinCount();
       updateScore();
