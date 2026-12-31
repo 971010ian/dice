@@ -24,6 +24,8 @@ const PLAYER_HEIGHT = 100;
 const INITIAL_LIVES = 4;
 const MAX_JUMPS = 2;
 const SHIELD_DURATION = 3;
+const SHIELD_PICKUP_CHANCE = 0.24;
+const HEART_PICKUP_CHANCE = 0.5;
 const STORAGE_KEY = 'wild-runner-best';
 const playerSprite = new Image();
 playerSprite.src = './活潑綠色小恐龍躍動貼圖.png';
@@ -169,9 +171,9 @@ function addObstacle() {
 
 function addPickup() {
   const roll = Math.random();
-  const type = roll < 0.24
+  const type = roll < SHIELD_PICKUP_CHANCE
     ? 'shield'
-    : roll < 0.4 ? 'heart' : 'coin';
+    : roll < SHIELD_PICKUP_CHANCE + HEART_PICKUP_CHANCE ? 'heart' : 'coin';
   const y = type === 'shield' || type === 'heart'
     ? GROUND_Y - 88
     : GROUND_Y - (52 + Math.floor(Math.random() * 56));
