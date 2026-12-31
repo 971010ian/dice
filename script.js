@@ -163,8 +163,11 @@ function addObstacle() {
 }
 
 function addPickup() {
-  const type = Math.random() < 0.24 ? 'shield' : 'coin';
-  const y = type === 'shield'
+  const roll = Math.random();
+  const type = roll < 0.24
+    ? 'shield'
+    : livesRemaining < MAX_LIVES && roll < 0.4 ? 'heart' : 'coin';
+  const y = type === 'shield' || type === 'heart'
     ? GROUND_Y - 88
     : GROUND_Y - (52 + Math.floor(Math.random() * 56));
   const count = type === 'coin' ? 3 : 1;
@@ -238,6 +241,9 @@ function update(delta) {
       score += 100;
       updateCoinCount();
       updateScore();
+    } else if (pickup.type === 'heart') {
+      livesRemaining = Math.min(livesRemaining + 1, MAX_LIVES);
+      updateLives();
     } else {
       shieldTimer = SHIELD_DURATION;
       updateShieldStatus();
@@ -415,6 +421,19 @@ function drawPickup(pickup) {
     context.fill();
     context.fillStyle = '#fff0a6';
     context.fillRect(x + 9, y + 5, 4, 11);
+    return;
+  }
+
+  if (pickup.type === 'heart') {
+    context.fillStyle = '#c45b3c';
+    context.beginPath();
+    context.moveTo(x + 11, y + 20);
+    context.bezierCurveTo(x + 9, y + 18, x + 1, y + 12, x + 1, y + 7);
+    context.bezierCurveTo(x + 1, y + 2, x + 7, y, x + 11, y + 6);
+    context.bezierCurveTo(x + 15, y, x + 21, y + 2, x + 21, y + 7);
+    context.bezierCurveTo(x + 21, y + 12, x + 13, y + 18, x + 11, y + 20);
+    context.closePath();
+    context.fill();
     return;
   }
 
