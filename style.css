@@ -173,20 +173,6 @@ button:disabled {
   }
 }
 
-@media (max-width: 720px) {
-  .app-shell { width: min(100% - 32px, 560px); padding-top: 20px; }
-  .hero { padding: 68px 0 42px; }
-  .hero h1 { font-size: clamp(3.1rem, 16vw, 5rem); }
-  .game-layout { grid-template-columns: 1fr; }
-  .dice-stage { min-height: 350px; padding: 22px 18px 18px; }
-  .die { width: 84px; border-radius: 14px; padding: 13px; }
-  .die-dot { width: 13px; height: 13px; }
-  .control-panel { min-height: 350px; padding: 25px; }
-  .control-label { margin-top: 35px; }
-  .history-section { margin-top: 52px; }
-  .history-item { grid-template-columns: 65px 1fr auto; gap: 8px; }
-}
-
 :root {
   --ink: #26382f;
   --muted: #827b6d;
@@ -240,12 +226,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .shield-status { position: absolute; z-index: 2; top: 62px; left: 50%; padding: 3px 7px; color: #687b72; background: rgba(255, 248, 230, 0.58); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.03em; transform: translateX(-50%); }
 .shield-status.is-active { color: #246f75; background: rgba(204, 246, 236, 0.88); }
 
-@media (max-width: 640px) {
-  .coin-block { gap: 3px; font-size: 0.62rem; }
-  .coin-block strong { min-width: 16px; font-size: 0.72rem; }
-  .coin-icon { font-size: 0.95rem; }
-  .shield-status { top: 55px; padding: 2px 5px; font-size: 0.52rem; }
-}
 canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; image-rendering: pixelated; touch-action: manipulation; }
 .game-overlay { position: absolute; z-index: 3; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 58px 20px 30px; text-align: center; background: rgba(242, 213, 166, 0.24); transition: opacity 180ms ease, visibility 180ms ease; }
 .game-overlay.is-hidden { visibility: hidden; opacity: 0; pointer-events: none; }
@@ -265,35 +245,6 @@ kbd { display: grid; min-width: 32px; height: 28px; place-items: center; padding
 .game-controls > p { margin: 0; color: var(--muted); font-size: 0.78rem; }
 .jump-button { display: none; width: 48px; height: 42px; margin-left: auto; color: #fff8e9; border: 0; background: var(--accent); cursor: pointer; font-weight: 700; }
 .footer { display: flex; min-height: 74px; align-items: center; justify-content: space-between; gap: 14px; margin-top: 0; color: #918574; font-size: 0.62rem; letter-spacing: 0.06em; }
-
-@media (max-width: 640px) {
-  .game-shell { width: calc(100% - 32px); }
-  .topbar { height: 65px; }
-  .edition { font-size: 0.58rem; }
-  .game-section { padding-top: 38px; }
-  .game-heading { align-items: flex-start; flex-direction: column; gap: 9px; margin-bottom: 19px; }
-  .game-heading h1 { font-size: 2.35rem; }
-  .game-heading .intro { font-size: 0.8rem; }
-  .scoreboard { top: 11px; right: 12px; left: 12px; gap: 9px; }
-  .score-block strong { min-width: 49px; font-size: 0.9rem; }
-  .score-block > span { font-size: 0.5rem; }
-  .score-divider { height: 25px; }
-  .life-block { gap: 4px; font-size: 0.68rem; }
-  .life-meter { gap: 1px; }
-  .life-pip { font-size: 0.9rem; }
-  .game-overlay { padding-top: 42px; }
-  .game-overlay h2 { font-size: 1.45rem; }
-  .game-overlay > p:not(.overlay-kicker) { max-width: 250px; font-size: 0.73rem; }
-  .game-caption { bottom: 6px; font-size: 0.45rem; }
-  .game-controls { min-height: 68px; gap: 10px; }
-  .control-hint { gap: 4px; }
-  kbd { min-width: 27px; height: 25px; padding: 0 4px; font-size: 0.54rem; }
-  .control-hint span { margin-left: 2px; font-size: 0.69rem; }
-  .control-separator { display: none; }
-  .game-controls > p { display: none; }
-  .jump-button { display: block; }
-  .footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; min-height: 68px; font-size: 0.57rem; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
