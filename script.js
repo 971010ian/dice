@@ -26,6 +26,8 @@ const SHIELD_DURATION = 3;
 const STORAGE_KEY = 'wild-runner-best';
 const playerSprite = new Image();
 playerSprite.src = './活潑綠色小恐龍躍動貼圖.png';
+const jumpingSprite = new Image();
+jumpingSprite.src = './綠色暴龍騰空怒吼.png';
 const hurtSprite = new Image();
 hurtSprite.src = './受傷哀嚎的可愛小恐龍.png';
 const unconsciousSprite = new Image();
@@ -342,10 +344,12 @@ function drawPlayer() {
     context.stroke();
   }
   const hasHurtSprite = hurtSprite.complete && hurtSprite.naturalWidth > 0;
+  const hasJumpingSprite = jumpingSprite.complete && jumpingSprite.naturalWidth > 0;
   const hasUnconsciousSprite = unconsciousSprite.complete && unconsciousSprite.naturalWidth > 0;
   const sprite = state === 'over' && hasUnconsciousSprite
     ? unconsciousSprite
-    : hurtPoseTimer > 0 && hasHurtSprite ? hurtSprite : playerSprite;
+    : !player.onGround && hasJumpingSprite ? jumpingSprite
+      : hurtPoseTimer > 0 && hasHurtSprite ? hurtSprite : playerSprite;
   if (sprite.complete && sprite.naturalWidth > 0) {
     context.drawImage(sprite, x, y, PLAYER_WIDTH, PLAYER_HEIGHT);
   }
